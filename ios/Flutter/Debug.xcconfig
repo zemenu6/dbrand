@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+FLUTTER_ROOT=/Users/shared/flutter
+FLUTTER_APPLICATION_PATH=/Users/shared/dbrand_app

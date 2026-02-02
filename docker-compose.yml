@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dbrand_postgres
+    environment:
+      POSTGRES_DB: dbrand_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: gedamgedam
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - dbrand_network
+
+  backend:
+    build: ./backend
+    container_name: dbrand_backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dbrand_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+    depends_on:
+      - postgres
+    networks:
+      - dbrand_network
+
+volumes:
+  postgres_data:
+
+networks:
+  dbrand_network:
+    driver: bridge
